@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Cervechería — Mariscos frescos y cerveza artesanal en Jardín de San Ignacio, Zapopan</title>
+<meta name="description" content="La Cervechería en Jardín de San Ignacio, Zapopan: aguachiles, ceviches, cocteles, la Torre de Mariscos y cerveza artesanal bien fría. Terraza con vista. 4.6★ con 408 reseñas. Reserva por WhatsApp.">
+<meta name="theme-color" content="#0c2a39">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦐</text></svg>">
+<meta property="og:type" content="business.business">
+<meta property="og:title" content="La Cervechería — Mariscos frescos y cerveza artesanal">
+<meta property="og:description" content="Aguachiles, ceviches, la Torre de Mariscos y cerveza artesanal en Jardín de San Ignacio, Zapopan. Terraza con vista. 4.6★ (408 reseñas).">
+<meta property="og:image" content="img/torre.jpg">
+<meta property="og:locale" content="es_MX">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        marina:  '#0c2a39',
+        marina2: '#103244',
+        marina3: '#164254',
+        coral:   '#ef5a3c',
+        coralcl: '#f77e63',
+        ambar:   '#e6a84e',
+        aqua:    '#49b6a9',
+        crema:   '#f6edda',
+        cremadim:'#adbcc2',
+      },
+      fontFamily: {
+        display: ['"Alfa Slab One"', 'serif'],
+        marca:   ['Pacifico', 'cursive'],
+        body:    ['Barlow', 'system-ui', 'sans-serif'],
+        cond:    ['"Barlow Condensed"', 'sans-serif'],
+      },
+    },
+  },
+};
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Pacifico&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; }
+  body { background:#0c2a39; }
+  .font-cond { letter-spacing:.03em; }
+  .reveal { opacity:0; transform: translateY(26px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity:1; transform: none; }
+  .reveal.d1 { transition-delay:.1s } .reveal.d2 { transition-delay:.2s } .reveal.d3 { transition-delay:.3s }
+  .text-coral-grad {
+    background: linear-gradient(180deg,#f77e63 0%,#ef5a3c 55%,#c8452a 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hairline { background: linear-gradient(90deg, transparent, #ef5a3c, transparent); }
+  .card-glow { box-shadow: 0 18px 50px -22px rgba(0,0,0,.7), 0 0 0 1px rgba(73,182,169,.16) inset; }
+  .menu-open { max-height: 520px; }
+  .menu-closed { max-height: 0; }
+  .menu-t { transition: max-height .45s ease; overflow:hidden; }
+  input, select { color-scheme: dark; }
+</style>
+</head>
+<body class="font-body text-crema bg-marina antialiased overflow-x-hidden selection:bg-coral selection:text-crema">
+
+<!-- ===================== NAV ===================== -->
+<header id="nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="flex items-center justify-between h-16 sm:h-20">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="text-2xl leading-none">🦐</span>
+        <span class="font-marca text-2xl sm:text-3xl text-crema leading-none pt-1">La <span class="text-coral">Cervechería</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 font-cond uppercase tracking-wide text-sm text-cremadim">
+        <a href="#marisqueria" class="hover:text-coral transition">La Marisquería</a>
+        <a href="#especialidades" class="hover:text-coral transition">Especialidades</a>
+        <a href="#carta" class="hover:text-coral transition">Carta</a>
+        <a href="#ambiente" class="hover:text-coral transition">Ambiente</a>
+        <a href="#ubicacion" class="hover:text-coral transition">Ubicación</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="#reservar" class="hidden sm:inline-flex items-center gap-2 rounded-full bg-coral text-crema font-600 text-sm px-4 py-2 hover:bg-coralcl transition shadow-lg shadow-coral/25">
+          Reservar
+        </a>
+        <button id="hamb" aria-label="Menú" class="md:hidden text-crema p-2 -mr-2">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="mobmenu" class="menu-t menu-closed md:hidden bg-marina2/98 backdrop-blur border-t border-coral/15">
+    <nav class="px-6 py-4 flex flex-col gap-1 font-cond uppercase tracking-wide text-cremadim">
+      <a href="#marisqueria" class="py-2.5 border-b border-white/5 hover:text-coral">La Marisquería</a>
+      <a href="#especialidades" class="py-2.5 border-b border-white/5 hover:text-coral">Especialidades</a>
+      <a href="#carta" class="py-2.5 border-b border-white/5 hover:text-coral">Carta</a>
+      <a href="#ambiente" class="py-2.5 border-b border-white/5 hover:text-coral">Ambiente</a>
+      <a href="#ubicacion" class="py-2.5 border-b border-white/5 hover:text-coral">Ubicación</a>
+      <a href="#reservar" class="mt-3 mb-1 inline-flex justify-center rounded-full bg-coral text-crema font-700 px-5 py-3">Reservar por WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section id="top" class="relative min-h-[100svh] flex items-end overflow-hidden">
+  <img src="img/torre.jpg" alt="Torre de Mariscos de La Cervechería con camarón, pulpo y aguacate" class="absolute inset-0 w-full h-full object-cover object-center">
+  <div class="absolute inset-0" style="background:linear-gradient(180deg, rgba(12,42,57,.55) 0%, rgba(12,42,57,.12) 26%, rgba(12,42,57,.32) 52%, rgba(12,42,57,.78) 78%, rgba(10,34,47,.97) 100%)"></div>
+
+  <div class="relative z-10 w-full">
+    <div class="mx-auto max-w-6xl px-5 sm:px-6 pb-14 sm:pb-20 pt-28">
+      <p class="reveal font-cond uppercase tracking-[.32em] text-ambar text-xs sm:text-sm mb-4">Jardín de San Ignacio · Zapopan</p>
+      <h1 class="reveal d1 leading-[.95]">
+        <span class="font-marca block text-[15vw] sm:text-7xl lg:text-8xl text-crema drop-shadow-[0_3px_22px_rgba(0,0,0,.6)]">La Cervechería</span>
+      </h1>
+      <p class="reveal d2 mt-6 max-w-xl text-lg sm:text-xl text-crema/90 leading-relaxed">
+        Mariscos frescos y <span class="text-ambar font-600">cerveza artesanal</span> bien fría. Aguachiles, ceviches, cocteles y nuestra <span class="text-ambar font-600">Torre de Mariscos</span> — para compartir en la terraza.
+      </p>
+
+      <div class="reveal d3 mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-cremadim font-cond uppercase tracking-wide">
+        <span class="inline-flex items-center gap-1.5"><span class="text-ambar">★</span> 4.6 · 408 reseñas</span>
+        <span class="w-1 h-1 rounded-full bg-ambar/50"></span>
+        <span>Marisquería</span>
+        <span class="w-1 h-1 rounded-full bg-ambar/50"></span>
+        <span>Terraza &amp; cerveza artesanal</span>
+      </div>
+
+      <div class="reveal d3 mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
+        <a href="#reservar" class="inline-flex items-center justify-center gap-2 rounded-full bg-coral text-crema font-700 text-base px-7 py-4 hover:bg-coralcl transition shadow-xl shadow-black/30">
+          <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor"><path d="M16.04 3C9.4 3 4 8.4 4 15.04c0 2.12.55 4.19 1.6 6.02L4 29l8.13-1.55a12 12 0 0 0 3.9.65h.01C22.68 28.1 28 22.7 28 16.06 28 9.42 22.68 3 16.04 3Zm0 21.9c-1.2 0-2.38-.2-3.5-.6l-.25-.1-4.83.92.98-4.7-.16-.24a9.9 9.9 0 0 1-1.52-5.24c0-5.5 4.48-9.98 10-9.98 5.5 0 9.96 4.48 9.96 9.98 0 5.5-4.47 9.96-9.96 9.96Zm5.46-7.46c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
+          Reservar por WhatsApp
+        </a>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=La%20Cervecher%C3%ADa%2C%2012%20de%20Diciembre%201383A%2C%20Jard%C3%ADn%20de%20San%20Ignacio%2C%20Zapopan&destination_place_id=ChIJGSD-VoeuKIQRAyzCKTwmBGs" target="_blank" rel="noopener"
+           class="inline-flex items-center justify-center gap-2 rounded-full border border-crema/40 text-crema font-600 text-base px-7 py-4 hover:bg-crema/10 hover:border-crema transition backdrop-blur-sm">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Cómo llegar
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FRANJA ===================== -->
+<section class="relative bg-marina2 border-y border-coral/12">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-5">
+    <ul class="flex flex-wrap justify-center gap-x-7 gap-y-3 text-center font-cond uppercase tracking-wide text-sm sm:text-base text-cremadim">
+      <li class="inline-flex items-center gap-2 reveal"><span>🦐</span> Aguachiles</li>
+      <li class="inline-flex items-center gap-2 reveal d1"><span>🐟</span> Ceviches</li>
+      <li class="inline-flex items-center gap-2 reveal d1"><span>🍹</span> Cocteles</li>
+      <li class="inline-flex items-center gap-2 reveal d2"><span>🗼</span> Torre de mariscos</li>
+      <li class="inline-flex items-center gap-2 reveal d2"><span>🍺</span> Cerveza artesanal</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== LA MARISQUERÍA ===================== -->
+<section id="marisqueria" class="relative bg-marina overflow-hidden">
+  <div class="mx-auto max-w-6xl px-5 sm:px-6 py-20 sm:py-28">
+    <div class="grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <div class="reveal">
+        <p class="font-cond uppercase tracking-[.3em] text-coral text-xs sm:text-sm mb-4">La Marisquería</p>
+        <h2 class="font-display text-4xl sm:text-5xl leading-[1.05] text-crema">Fresco, botanero<br><span class="text-coral-grad">y con la chela fría</span></h2>
+        <div class="mt-5 h-px w-24 hairline"></div>
+        <p class="mt-6 text-lg text-crema/85 leading-relaxed">
+          En La Cervechería el mar llega fresco a tu mesa: aguachiles al gusto, ceviches, cocteles bien servidos y la <span class="text-ambar font-600">Torre de Mariscos</span> para compartir. Todo mejor acompañado de una <span class="text-ambar font-600">cerveza artesanal</span> bien fría, en una terraza con vista para pasar la tarde.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-2.5 font-cond uppercase tracking-wide text-xs">
+          <span class="rounded-full border border-coral/25 bg-coral/5 px-4 py-1.5 text-cremadim">Terraza con vista</span>
+          <span class="rounded-full border border-coral/25 bg-coral/5 px-4 py-1.5 text-cremadim">Para compartir</span>
+          <span class="rounded-full border border-coral/25 bg-coral/5 px-4 py-1.5 text-cremadim">Cerveza artesanal</span>
+        </div>
+      </div>
+      <div class="reveal d1 relative">
+        <div class="absolute -inset-3 rounded-3xl bg-aqua/10 blur-2xl"></div>
+        <img src="img/comida.jpg" alt="Aguachile de camarón con cerveza en La Cervechería" class="relative rounded-2xl w-full h-auto card-glow">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ESPECIALIDADES ===================== -->
+<section id="especialidades" class="relative bg-marina2">
+  <div class="mx-auto max-w-6xl px-5 sm:px-6 py-20 sm:py-28">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <p class="font-cond uppercase tracking-[.3em] text-coral text-xs sm:text-sm mb-4">Especialidades</p>
+      <h2 class="font-display text-4xl sm:text-5xl text-crema leading-tight">Lo que hay<br class="sm:hidden"> que pedir</h2>
+      <p class="mt-4 text-crema/70">Fresco, para compartir y con el sabor del mar.</p>
+    </div>
+
+    <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+      <article class="reveal group rounded-2xl overflow-hidden bg-marina3 card-glow">
+        <div class="aspect-[4/5] overflow-hidden">
+          <img src="img/torre.jpg" alt="Torre de Mariscos" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+        </div>
+        <div class="p-5">
+          <h3 class="font-cond uppercase tracking-wide text-xl text-coral">Torre de Mariscos</h3>
+          <p class="mt-1.5 text-sm text-crema/75 leading-relaxed">Camarón, pulpo, atún y ceviche en torre, coronada con aguacate. Para compartir.</p>
+        </div>
+      </article>
+      <article class="reveal d1 group rounded-2xl overflow-hidden bg-marina3 card-glow">
+        <div class="aspect-[4/5] overflow-hidden">
+          <img src="img/aguachile.jpg" alt="Aguachile de camarón" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+        </div>
+        <div class="p-5">
+          <h3 class="font-cond uppercase tracking-wide text-xl text-coral">Aguachiles</h3>
+          <p class="mt-1.5 text-sm text-crema/75 leading-relaxed">De camarón o atún fresco, en 7 estilos: serrano, mango-habanero, chiltepín y más.</p>
+        </div>
+      </article>
+      <article class="reveal d2 group rounded-2xl overflow-hidden bg-marina3 card-glow">
+        <div class="aspect-[4/5] overflow-hidden">
+          <img src="img/ceviche.jpg" alt="Ceviche fresco" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+        </div>
+        <div class="p-5">
+          <h3 class="font-cond uppercase tracking-wide text-xl text-coral">Ceviches &amp; tostadas</h3>
+          <p class="mt-1.5 text-sm text-crema/75 leading-relaxed">Ceviche afro, de camarón o pescado; tostadas y cocteles bien servidos.</p>
+        </div>
+      </article>
+      <article class="reveal d3 group rounded-2xl overflow-hidden bg-marina3 card-glow">
+        <div class="aspect-[4/5] overflow-hidden">
+          <img src="img/cerveza.jpg" alt="Cerveza artesanal" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+        </div>
+        <div class="p-5">
+          <h3 class="font-cond uppercase tracking-wide text-xl text-coral">Cerveza artesanal</h3>
+          <p class="mt-1.5 text-sm text-crema/75 leading-relaxed">Chela bien fría: artesanales, de barril y las de siempre para acompañar.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CARTA / PRECIOS ===================== -->
+<section id="carta" class="relative bg-marina overflow-hidden">
+  <div class="mx-auto max-w-5xl px-5 sm:px-6 py-20 sm:py-28">
+    <div class="text-center reveal">
+      <p class="font-cond uppercase tracking-[.3em] text-coral text-xs sm:text-sm mb-4">La Carta</p>
+      <h2 class="font-display text-4xl sm:text-5xl text-crema">Del <span class="text-coral-grad">mar</span> a la mesa</h2>
+      <p class="mt-4 text-crema/70">Precios de referencia. Pregunta por las especialidades del día.</p>
+    </div>
+
+    <div class="mt-14 grid md:grid-cols-3 gap-6 sm:gap-8">
+      <!-- Aguachiles y cocteles -->
+      <div class="reveal rounded-2xl bg-marina2 p-6 sm:p-7 card-glow">
+        <h3 class="font-display text-2xl text-ambar mb-1">Aguachiles &amp; cocteles</h3>
+        <div class="h-px w-full hairline opacity-60 mb-4"></div>
+        <ul class="space-y-3 text-[15px]">
+          <li class="flex justify-between gap-3"><span class="text-crema/90">Aguachile Camarón <span class="text-cremadim/70 text-sm">· M/G</span></span><span class="text-coral font-600">$169/228</span></li>
+          <li class="flex justify-between gap-3"><span class="text-crema/90">Aguachile Atún <span class="text-cremadim/70 text-sm">· M/G</span></span><span class="text-coral font-600">$179/238</span></li>
+          <li class="flex justify-between gap-3"><span class="text-crema/90">Coctel de Camarón</span><span class="text-coral font-600">$185</span></li>
+          <li class="flex justify-between gap-3"><span class="text-crema/90">Coctel Mixto <span class="text-cremadim/70 text-sm">· camarón y pulpo</span></span><span class="text-coral font-600">$198</span></li>
+          <li class="flex justify-between gap-3"><span class="text-crema/90">Aguacate relleno <span class="text-cremadim/70 text-sm">· desde</span></span><span class="text-coral font-600">$119</span></li>
+        </ul>
+      </div>
+      <!-- Tostadas y tacos -->
+      <div class="reveal d1 rounded-2xl bg-marina2 p-6 sm:p-7 card-glow">
+        <h3 class="font-display text-2xl text-ambar mb-1">Tostadas &amp; tacos</h3>
+        <div class="h-px w-full hairline opacity-60 mb-4"></div>
+        <ul class="space-y-3 text-[15px]">
+          <li class="flex justify-between gap-3"><span class="text-crema/90">Tostada Aguachile Camarón</span><span class="text-coral font-600">$85</span></li>
+          <li class="flex justify-between gap-3"><span class="text-crema/90">Tostada de Pulpo</span><span class="text-coral font-600">$89</span></li>
+          <li class="flex justify-between gap-3"><span class="text-crema/90">Tostada Atún Fresco</span><span class="text-coral font-600">$79</span></li>
+          <li class="flex justify-between gap-3"><span class="text-crema/90">Tostada Ceviche</span><span class="text-coral font-600">$64</span></li>
+          <li class="flex justify-between gap-3"><span class="text-crema/90">Tacos Marlín / Camarón <span class="text-cremadim/70 text-sm">· 3</span></span><span class="text-coral font-600">$129</span></li>
+        </ul>
+      </div>
+      <!-- Especialidades -->
+      <div class="reveal d2 rounded-2xl bg-marina2 p-6 sm:p-7 card-glow">
+        <h3 class="font-display text-2xl text-ambar mb-1">Especialidades</h3>
+        <div class="h-px w-full hairline opacity-60 mb-4"></div>
+        <ul class="space-y-3 text-[15px]">
+          <li class="flex justify-between gap-3"><span class="text-crema/90">Torre de Mariscos</span><span class="text-coral font-600">$319</span></li>
+          <li class="flex justify-between gap-3"><span class="text-crema/90">Camarones a las Brasas</span><span class="text-coral font-600">$249</span></li>
+          <li class="flex justify-between gap-3"><span class="text-crema/90">Atún Sellado</span><span class="text-coral font-600">$230</span></li>
+          <li class="flex justify-between gap-3"><span class="text-crema/90">Sashimi de Atún Fresco</span><span class="text-coral font-600">$218</span></li>
+          <li class="flex justify-between gap-3"><span class="text-crema/90">Chicharrón de Pescado</span><span class="text-coral font-600">$210</span></li>
+          <li class="flex justify-between gap-3"><span class="text-crema/90">Hamburguesa de Camarón</span><span class="text-coral font-600">$159</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="mt-8 text-center text-sm text-cremadim/70">Precios de referencia. Consulta ceviches, órdenes y la carta completa en el lugar.</p>
+  </div>
+</section>
+
+<!-- ===================== AMBIENTE / GALERIA ===================== -->
+<section id="ambiente" class="relative bg-marina2">
+  <div class="mx-auto max-w-6xl px-5 sm:px-6 py-20 sm:py-28">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <p class="font-cond uppercase tracking-[.3em] text-coral text-xs sm:text-sm mb-4">El Ambiente</p>
+      <h2 class="font-display text-4xl sm:text-5xl text-crema leading-tight">Terraza, mariscos<br><span class="text-coral-grad">y buena chela</span></h2>
+    </div>
+    <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="reveal col-span-2 row-span-2 rounded-2xl overflow-hidden card-glow">
+        <img src="img/torre.jpg" alt="Torre de Mariscos servida en la terraza" class="w-full h-full object-cover min-h-[260px]">
+      </div>
+      <div class="reveal d1 rounded-2xl overflow-hidden card-glow">
+        <img src="img/aguachile.jpg" alt="Aguachile fresco" class="w-full h-full object-cover min-h-[125px]">
+      </div>
+      <div class="reveal d1 rounded-2xl overflow-hidden card-glow">
+        <img src="img/ambiente.jpg" alt="Barra de cervezas artesanales" class="w-full h-full object-cover min-h-[125px]">
+      </div>
+      <div class="reveal d2 rounded-2xl overflow-hidden card-glow">
+        <img src="img/ceviche.jpg" alt="Ceviche de la casa" class="w-full h-full object-cover min-h-[125px]">
+      </div>
+      <div class="reveal d2 rounded-2xl overflow-hidden card-glow">
+        <img src="img/comida.jpg" alt="Aguachile de camarón con cerveza" class="w-full h-full object-cover min-h-[125px]">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RESEÑAS ===================== -->
+<section class="relative bg-marina overflow-hidden">
+  <div class="mx-auto max-w-6xl px-5 sm:px-6 py-20 sm:py-24">
+    <div class="text-center reveal">
+      <div class="inline-flex items-center gap-3 rounded-full border border-coral/25 bg-coral/5 px-5 py-2">
+        <span class="text-ambar text-lg tracking-tight">★★★★<span class="text-ambar/40">★</span></span>
+        <span class="font-cond uppercase tracking-wide text-sm text-crema">4.6 · 408 reseñas en Google</span>
+      </div>
+    </div>
+    <div class="mt-12 grid md:grid-cols-3 gap-5 sm:gap-6">
+      <figure class="reveal rounded-2xl bg-marina2 p-6 card-glow">
+        <div class="text-ambar mb-3">★★★★★</div>
+        <blockquote class="text-crema/85 leading-relaxed">"Está muy rico, los precios accesibles y la atención muy rápida y amable. Definitivamente volvería."</blockquote>
+        <figcaption class="mt-4 font-cond uppercase tracking-wide text-sm text-cremadim">— Reseña de Google</figcaption>
+      </figure>
+      <figure class="reveal d1 rounded-2xl bg-marina2 p-6 card-glow">
+        <div class="text-ambar mb-3">★★★★★</div>
+        <blockquote class="text-crema/85 leading-relaxed">"La comida deliciosa y el ambiente muy agradable. Les recomiendo ampliamente el aguacate con marlín ❤️"</blockquote>
+        <figcaption class="mt-4 font-cond uppercase tracking-wide text-sm text-cremadim">— Reseña de Google</figcaption>
+      </figure>
+      <figure class="reveal d2 rounded-2xl bg-marina2 p-6 card-glow">
+        <div class="text-ambar mb-3">★★★★★</div>
+        <blockquote class="text-crema/85 leading-relaxed">"Buen sabor, buen precio y buena vista. Volveré a probar los tacos."</blockquote>
+        <figcaption class="mt-4 font-cond uppercase tracking-wide text-sm text-cremadim">— Reseña de Google</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RESERVAR ===================== -->
+<section id="reservar" class="relative bg-marina2 border-t border-coral/12">
+  <div class="mx-auto max-w-5xl px-5 sm:px-6 py-20 sm:py-28">
+    <div class="grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
+      <div class="reveal">
+        <p class="font-cond uppercase tracking-[.3em] text-coral text-xs sm:text-sm mb-4">Reserva tu mesa</p>
+        <h2 class="font-display text-4xl sm:text-5xl text-crema leading-[1.05]">Aparta lugar<br><span class="text-coral-grad">en la terraza</span></h2>
+        <p class="mt-6 text-lg text-crema/80 leading-relaxed">Llena los datos y te mandamos el mensaje ya listo por WhatsApp. Te confirmamos disponibilidad en un momento — ideal para mesas grandes y fines de semana.</p>
+        <div class="mt-6 space-y-2 text-crema/85">
+          <p class="flex items-center gap-3"><span class="text-ambar">🕗</span> Lun a sáb 12:00–10:00 pm · Dom 12:00–8:00 pm</p>
+          <p class="flex items-center gap-3"><span class="text-ambar">📞</span> <a href="tel:+523331092650" class="hover:text-coral transition">33 3109 2650</a></p>
+        </div>
+      </div>
+
+      <form id="form-reserva" class="reveal d1 rounded-2xl bg-marina p-6 sm:p-7 card-glow space-y-4">
+        <div>
+          <label class="block font-cond uppercase tracking-wide text-xs text-cremadim mb-1.5" for="r-nombre">Nombre</label>
+          <input id="r-nombre" type="text" required placeholder="Tu nombre"
+                 class="w-full rounded-xl bg-marina2 border border-white/10 focus:border-coral focus:ring-1 focus:ring-coral outline-none px-4 py-3 text-crema placeholder:text-cremadim/40">
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block font-cond uppercase tracking-wide text-xs text-cremadim mb-1.5" for="r-fecha">Fecha</label>
+            <input id="r-fecha" type="date" required
+                   class="w-full rounded-xl bg-marina2 border border-white/10 focus:border-coral focus:ring-1 focus:ring-coral outline-none px-4 py-3 text-crema">
+          </div>
+          <div>
+            <label class="block font-cond uppercase tracking-wide text-xs text-cremadim mb-1.5" for="r-hora">Hora</label>
+            <input id="r-hora" type="time" required
+                   class="w-full rounded-xl bg-marina2 border border-white/10 focus:border-coral focus:ring-1 focus:ring-coral outline-none px-4 py-3 text-crema">
+          </div>
+        </div>
+        <div>
+          <label class="block font-cond uppercase tracking-wide text-xs text-cremadim mb-1.5" for="r-personas">Personas</label>
+          <select id="r-personas" required
+                  class="w-full rounded-xl bg-marina2 border border-white/10 focus:border-coral focus:ring-1 focus:ring-coral outline-none px-4 py-3 text-crema">
+            <option value="" disabled selected>¿Cuántos van?</option>
+            <option>1 a 2</option><option>3 a 4</option><option>5 a 6</option><option>7 a 10</option><option>Más de 10</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-coral text-crema font-700 text-base px-6 py-4 hover:bg-coralcl transition shadow-lg shadow-coral/25">
+          <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor"><path d="M16.04 3C9.4 3 4 8.4 4 15.04c0 2.12.55 4.19 1.6 6.02L4 29l8.13-1.55a12 12 0 0 0 3.9.65h.01C22.68 28.1 28 22.7 28 16.06 28 9.42 22.68 3 16.04 3Zm0 21.9c-1.2 0-2.38-.2-3.5-.6l-.25-.1-4.83.92.98-4.7-.16-.24a9.9 9.9 0 0 1-1.52-5.24c0-5.5 4.48-9.98 10-9.98 5.5 0 9.96 4.48 9.96 9.98 0 5.5-4.47 9.96-9.96 9.96Zm5.46-7.46c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
+          Enviar por WhatsApp
+        </button>
+        <p class="text-center text-xs text-cremadim/60">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== UBICACION / HORARIO ===================== -->
+<section id="ubicacion" class="relative bg-marina">
+  <div class="mx-auto max-w-6xl px-5 sm:px-6 py-20 sm:py-28">
+    <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-stretch">
+      <div class="reveal">
+        <p class="font-cond uppercase tracking-[.3em] text-coral text-xs sm:text-sm mb-4">Dónde y cuándo</p>
+        <h2 class="font-display text-4xl sm:text-5xl text-crema leading-[1.05]">Nos vemos en<br><span class="text-coral-grad">San Ignacio</span></h2>
+
+        <div class="mt-7 flex items-start gap-3 text-crema/85">
+          <span class="text-coral mt-1">📍</span>
+          <p>12 de Diciembre 1383A, Jardín de San Ignacio,<br>45040 Zapopan, Jalisco.</p>
+        </div>
+
+        <div class="mt-6">
+          <h3 class="font-cond uppercase tracking-wide text-sm text-coral mb-3">Horario</h3>
+          <ul class="text-crema/85 text-[15px] divide-y divide-white/5 max-w-sm">
+            <li class="flex justify-between py-2"><span>Lunes a sábado</span><span class="text-cremadim">12:00 pm – 10:00 pm</span></li>
+            <li class="flex justify-between py-2"><span>Domingo</span><span class="text-cremadim">12:00 pm – 8:00 pm</span></li>
+          </ul>
+        </div>
+
+        <a href="https://www.google.com/maps/dir/?api=1&destination=La%20Cervecher%C3%ADa%2C%2012%20de%20Diciembre%201383A%2C%20Jard%C3%ADn%20de%20San%20Ignacio%2C%20Zapopan&destination_place_id=ChIJGSD-VoeuKIQRAyzCKTwmBGs" target="_blank" rel="noopener"
+           class="mt-8 inline-flex items-center gap-2 rounded-full bg-coral text-crema font-700 px-6 py-3.5 hover:bg-coralcl transition shadow-lg shadow-coral/25">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Cómo llegar
+        </a>
+      </div>
+
+      <a href="https://www.google.com/maps/dir/?api=1&destination=La%20Cervecher%C3%ADa%2C%2012%20de%20Diciembre%201383A%2C%20Jard%C3%ADn%20de%20San%20Ignacio%2C%20Zapopan&destination_place_id=ChIJGSD-VoeuKIQRAyzCKTwmBGs" target="_blank" rel="noopener"
+         class="reveal d1 group relative block rounded-2xl overflow-hidden card-glow min-h-[320px] lg:min-h-full">
+        <img src="img/mapa.jpg" alt="Ubicación de La Cervechería en el mapa — Jardín de San Ignacio, Zapopan" class="w-full h-full object-cover min-h-[320px] group-hover:scale-[1.03] transition duration-700">
+        <div class="absolute inset-0" style="background:linear-gradient(180deg, rgba(12,42,57,.12) 0%, transparent 32%, transparent 60%, rgba(12,42,57,.85) 100%)"></div>
+        <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3">
+          <span class="inline-flex items-center gap-2 font-cond uppercase tracking-wide text-sm text-crema drop-shadow">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ef5a3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            La Cervechería
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-coral text-crema font-700 text-xs uppercase tracking-wide px-3.5 py-2 group-hover:bg-coralcl transition shadow-lg">Ver en Maps</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="relative bg-marina2 border-t border-coral/15">
+  <div class="mx-auto max-w-6xl px-5 sm:px-6 py-12">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-8">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">🦐</span>
+          <span class="font-marca text-2xl text-crema pt-1">La <span class="text-coral">Cervechería</span></span>
+        </div>
+        <p class="mt-4 text-cremadim text-sm max-w-xs leading-relaxed">Marisquería y cerveza artesanal en Jardín de San Ignacio, Zapopan. Aguachiles, ceviches, cocteles y terraza.</p>
+      </div>
+      <div class="flex flex-col gap-3">
+        <a href="https://wa.me/523331092650" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 text-crema hover:text-coral transition">
+          <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor"><path d="M16.04 3C9.4 3 4 8.4 4 15.04c0 2.12.55 4.19 1.6 6.02L4 29l8.13-1.55a12 12 0 0 0 3.9.65h.01C22.68 28.1 28 22.7 28 16.06 28 9.42 22.68 3 16.04 3Zm0 21.9c-1.2 0-2.38-.2-3.5-.6l-.25-.1-4.83.92.98-4.7-.16-.24a9.9 9.9 0 0 1-1.52-5.24c0-5.5 4.48-9.98 10-9.98 5.5 0 9.96 4.48 9.96 9.98 0 5.5-4.47 9.96-9.96 9.96Zm5.46-7.46c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
+          WhatsApp · 33 3109 2650
+        </a>
+        <a href="tel:+523331092650" class="inline-flex items-center gap-2.5 text-crema hover:text-coral transition">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+          Llamar
+        </a>
+      </div>
+    </div>
+    <div class="mt-10 pt-6 border-t border-white/5 flex flex-col sm:flex-row justify-between gap-2 text-xs text-cremadim/60">
+      <p>© <span id="year"></span> La Cervechería · Jardín de San Ignacio, Zapopan, Jalisco.</p>
+      <p>Del mar a tu mesa.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== WHATSAPP FLOTANTE ===================== -->
+<a href="https://wa.me/523331092650" target="_blank" rel="noopener" aria-label="WhatsApp"
+   class="fixed bottom-5 right-5 z-50 inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-2xl shadow-black/40 hover:scale-105 transition">
+  <svg width="30" height="30" viewBox="0 0 32 32" fill="currentColor"><path d="M16.04 3C9.4 3 4 8.4 4 15.04c0 2.12.55 4.19 1.6 6.02L4 29l8.13-1.55a12 12 0 0 0 3.9.65h.01C22.68 28.1 28 22.7 28 16.06 28 9.42 22.68 3 16.04 3Zm0 21.9c-1.2 0-2.38-.2-3.5-.6l-.25-.1-4.83.92.98-4.7-.16-.24a9.9 9.9 0 0 1-1.52-5.24c0-5.5 4.48-9.98 10-9.98 5.5 0 9.96 4.48 9.96 9.98 0 5.5-4.47 9.96-9.96 9.96Zm5.46-7.46c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
+</a>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const hamb = document.getElementById('hamb');
+  const mob = document.getElementById('mobmenu');
+  hamb.addEventListener('click', () => { mob.classList.toggle('menu-closed'); mob.classList.toggle('menu-open'); });
+  mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mob.classList.add('menu-closed'); mob.classList.remove('menu-open'); }));
+
+  const nav = document.getElementById('nav');
+  const onScroll = () => {
+    if (window.scrollY > 40) nav.classList.add('bg-marina/90','backdrop-blur','shadow-lg','shadow-black/30');
+    else nav.classList.remove('bg-marina/90','backdrop-blur','shadow-lg','shadow-black/30');
+  };
+  onScroll(); window.addEventListener('scroll', onScroll, { passive:true });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  document.getElementById('form-reserva').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nombre = document.getElementById('r-nombre').value.trim();
+    const fecha = document.getElementById('r-fecha').value;
+    const hora = document.getElementById('r-hora').value;
+    const personas = document.getElementById('r-personas').value;
+    let fechaTxt = fecha;
+    try { fechaTxt = new Date(fecha + 'T00:00').toLocaleDateString('es-MX', { weekday:'long', day:'numeric', month:'long' }); } catch(_){}
+    const texto =
+      '¡Hola La Cervechería! 🦐 Quiero reservar una mesa:\n\n' +
+      '👤 Nombre: ' + nombre + '\n' +
+      '📅 Fecha: ' + fechaTxt + '\n' +
+      '🕗 Hora: ' + hora + '\n' +
+      '👥 Personas: ' + personas + '\n\n' +
+      '¿Me confirman disponibilidad? ¡Gracias!';
+    window.open('https://wa.me/523331092650?text=' + encodeURIComponent(texto), '_blank');
+  });
+</script>
+</body>
+</html>
